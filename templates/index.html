@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>House Price Predictor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <div class="bg-decor"></div>
+
+  <main class="wrapper">
+    <header class="hero">
+      <span class="badge">Supervised Learning · Random Forest Regressor</span>
+      <h1>House Price Prediction</h1>
+      <p>Enter your property details and get an instant estimated sale price, powered by a trained machine learning model.</p>
+    </header>
+
+    <section class="card">
+      <form id="predict-form" novalidate>
+        <div class="grid">
+
+          <div class="field">
+            <label for="OverallQual">Overall Quality <span class="hint">(1 - 10)</span></label>
+            <input type="number" id="OverallQual" name="OverallQual" min="1" max="10" step="1" placeholder="e.g. 7" required>
+            <span class="error" data-error-for="OverallQual"></span>
+          </div>
+
+          <div class="field">
+            <label for="GrLivArea">Above Ground Living Area <span class="hint">(sq ft)</span></label>
+            <input type="number" id="GrLivArea" name="GrLivArea" min="100" max="10000" step="1" placeholder="e.g. 1710" required>
+            <span class="error" data-error-for="GrLivArea"></span>
+          </div>
+
+          <div class="field">
+            <label for="GarageArea">Garage Area <span class="hint">(sq ft)</span></label>
+            <input type="number" id="GarageArea" name="GarageArea" min="0" max="2000" step="1" placeholder="e.g. 480" required>
+            <span class="error" data-error-for="GarageArea"></span>
+          </div>
+
+          <div class="field">
+            <label for="TotalBsmtSF">Total Basement Area <span class="hint">(sq ft)</span></label>
+            <input type="number" id="TotalBsmtSF" name="TotalBsmtSF" min="0" max="6000" step="1" placeholder="e.g. 856" required>
+            <span class="error" data-error-for="TotalBsmtSF"></span>
+          </div>
+
+          <div class="field">
+            <label for="1stFlrSF">First Floor Area <span class="hint">(sq ft)</span></label>
+            <input type="number" id="1stFlrSF" name="1stFlrSF" min="100" max="6000" step="1" placeholder="e.g. 856" required>
+            <span class="error" data-error-for="1stFlrSF"></span>
+          </div>
+
+          <div class="field">
+            <label for="YearBuilt">Year Built</label>
+            <input type="number" id="YearBuilt" name="YearBuilt" min="1800" max="2026" step="1" placeholder="e.g. 2003" required>
+            <span class="error" data-error-for="YearBuilt"></span>
+          </div>
+
+          <div class="field">
+            <label for="LotArea">Lot Area <span class="hint">(sq ft)</span></label>
+            <input type="number" id="LotArea" name="LotArea" min="500" max="250000" step="1" placeholder="e.g. 8450" required>
+            <span class="error" data-error-for="LotArea"></span>
+          </div>
+
+          <div class="field">
+            <label for="GarageCars">Garage Capacity <span class="hint">(cars)</span></label>
+            <input type="number" id="GarageCars" name="GarageCars" min="0" max="5" step="1" placeholder="e.g. 2" required>
+            <span class="error" data-error-for="GarageCars"></span>
+          </div>
+
+          <div class="field">
+            <label for="FullBath">Full Bathrooms</label>
+            <input type="number" id="FullBath" name="FullBath" min="0" max="6" step="1" placeholder="e.g. 2" required>
+            <span class="error" data-error-for="FullBath"></span>
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="predict-btn">
+            <span class="btn-text">Predict Sale Price</span>
+            <span class="spinner" hidden></span>
+          </button>
+          <button type="button" id="reset-btn" class="secondary">Reset</button>
+        </div>
+      </form>
+
+      <div id="result" class="result" hidden>
+        <p class="result-label">Estimated Sale Price</p>
+        <p class="result-value" id="result-value">$0</p>
+      </div>
+
+      <div id="server-error" class="server-error" hidden></div>
+    </section>
+
+    <footer>
+      <p>Model: RandomForestRegressor (scikit-learn) &middot; Trained on 9 housing features &middot; For educational/demo purposes only.</p>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
